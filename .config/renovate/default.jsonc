@@ -12,6 +12,9 @@
     ":maintainLockFilesWeekly", // Update lockfiles weekly (Monday mornings)
     ":renovatePrefix", // Default: All branches are prefixed with "renovate/"
   ],
+  "constraints": {
+    "node": "24", // Pin node version to 24, because 26 is not guaranteed to work with Renovate 43
+  },
   "dependencyDashboard": true, // Default via config:recommended - See README
   "dependencyDashboardOSVVulnerabilitySummary": "none", // Experimental; pinned so a default change can't surprise us
   "minimumReleaseAge": "3 days", // Only update packages that have been released for at least 3 days
