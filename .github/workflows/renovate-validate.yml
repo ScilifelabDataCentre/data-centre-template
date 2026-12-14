@@ -22,19 +22,17 @@ jobs:
         with:
           persist-credentials: false # We don't need the token in subsequent steps
 
-      - name: Setup Node.js 24
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-
       - name: Validate preset
-        # Pin 43 to match instance, but not exact version
-        # First enable globstar to allow recursive search
-        # --yes to automatically install renovate-config-validator if not present
+        # First enable globstar to allow recursive search (expanded by the host shell)
+        # Mount the repository read-only into the Renovate container
         # --no-global because we are validating a shared config preset
         # --strict to fail if scanned config needs migration
         # cspell:ignore shopt
         run: |
           shopt -s globstar
-          npx --yes --package renovate@43 -- renovate-config-validator --no-global --strict \
+          docker run --rm \
+            --volume "$PWD:/usr/src/app:ro" \
+            --workdir /usr/src/app \
+            ghcr.io/renovatebot/renovate:44.258.3 \
+            renovate-config-validator --no-global --strict \
             .github/renovate.jsonc .config/renovate/**/*.jsonc
