@@ -36,5 +36,5 @@ jobs:
         # cspell:ignore shopt
         run: |
           shopt -s globstar
-          npx --yes --package renovate@43 -- renovate-config-validator --no-global --strict \
+          npx --yes --package renovate@44 -- renovate-config-validator --no-global --strict \
             .github/renovate.jsonc .config/renovate/**/*.jsonc
