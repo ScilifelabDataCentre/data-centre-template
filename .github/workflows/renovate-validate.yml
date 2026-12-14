@@ -18,22 +18,19 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ghcr:io/renovatebot/renovate:44
+      options: --user root
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
           persist-credentials: false # We don't need the token in subsequent steps
 
-      # - name: Setup Node.js 24
-      #   uses: actions/setup-node@v7
-      #   with:
-      #     node-version: 24
-
       - name: Validate preset
         # First enable globstar to allow recursive search
         # --no-global because we are validating a shared config preset
         # --strict to fail if scanned config needs migration
         # cspell:ignore shopt
+        shell: bash
         run: |
           shopt -s globstar
           renovate-config-validator --no-global --strict \
