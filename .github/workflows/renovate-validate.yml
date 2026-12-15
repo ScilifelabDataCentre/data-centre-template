@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/renovatebot/renovate:44 # cspell:ignore renovatebot
-      options: --user root # needed? 
+      options: --user root
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -30,7 +30,7 @@ jobs:
         # --no-global because we are validating a shared config preset
         # --strict to fail if scanned config needs migration
         # cspell:ignore shopt
-        # shell: bash # needed?
+        shell: bash
         run: |
           shopt -s globstar
           renovate-config-validator --no-global --strict \
