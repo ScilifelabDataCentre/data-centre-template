@@ -74,6 +74,12 @@
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "GitHub Actions (minor and patch)",
     },
+    {
+      "description": "Renovate validator image follows the instance version; bump manually",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["ghcr.io/renovatebot/renovate"],
+      "enabled": false,
+    },
     // Python rule: Label
     {
       "description": "Label Python specific updates",
