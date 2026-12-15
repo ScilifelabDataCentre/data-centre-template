@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/renovatebot/renovate:44 # cspell:ignore renovatebot
-      # options: --user root # needed? 
+      options: --user root # needed? 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
