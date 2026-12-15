@@ -200,7 +200,7 @@ In addition to the custom preset and repository-specific configuration, this tem
 ### Why
 
 - While we strive to be as thorough as possible, mistakes in the different files are very likely, both due to human error and due to some options and settings only being available after a certain release.
-  - The validation workflow uses version `43` by design instead of a specific version, e.g. `43.224.0`. This is to avoid having to update the workflow every time our Renovate version changes and instead leave those updates to when there's a major version update.
+  - The validation workflow uses major versions by design instead of a specific version. This is to avoid having to update the workflow every time our Renovate version changes and instead leave those updates to when there's a major version update.
 - If there are mistakes introduced in the preset, those issues will of course propagate into all repositories that use the preset in the Renovate configuration.
 
 ### What it won't catch

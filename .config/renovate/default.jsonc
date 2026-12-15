@@ -74,6 +74,12 @@
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "GitHub Actions (minor and patch)",
     },
+    {
+      "description": "Bump Renovate version manually, not via Renoate itself.",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["ghcr.io/renovatebot/renovate"],
+      "enabled": false,
+    },
     // Python rule: Label
     {
       "description": "Label Python specific updates",
